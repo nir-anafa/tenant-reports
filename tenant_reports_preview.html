@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tenant-reports</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+
+      --color-bg: #f7f7f5;
+      --color-surface: #ffffff;
+      --color-surface-2: #f5f6fa;
+      --color-surface-accent: #f6f1df;
+      --color-border: rgba(32, 41, 71, 0.12);
+      --color-divider: rgba(32, 41, 71, 0.08);
+
+      --color-text: #202947;
+      --color-text-muted: #5f6680;
+      --color-text-faint: #8c92a8;
+      --color-text-inverse: #f8f9fc;
+
+      --color-primary: #202947;
+      --color-primary-hover: #151d35;
+      --color-primary-active: #10172b;
+      --color-primary-highlight: #e8ebf4;
+
+      --color-gold: #c79f2b;
+      --color-gold-hover: #b08b20;
+      --color-gold-soft: #f4e7bb;
+
+      --color-success: #2f7d55;
+      --color-warning: #b67516;
+      --color-error: #b13c3c;
+
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.25rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 4px 14px rgba(16, 23, 43, 0.05);
+      --shadow-md: 0 14px 36px rgba(16, 23, 43, 0.08);
+
+      --font-body: 'Heebo', sans-serif;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1080px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #12151f;
+      --color-surface: #181c27;
+      --color-surface-2: #1d2230;
+      --color-surface-accent: #2c281c;
+      --color-border: rgba(238, 242, 255, 0.1);
+      --color-divider: rgba(238, 242, 255, 0.08);
+
+      --color-text: #e8ebf4;
+      --color-text-muted: #b3bbcf;
+      --color-text-faint: #7e869b;
+      --color-text-inverse: #10141f;
+
+      --color-primary: #dbe2f3;
+      --color-primary-hover: #f4f7ff;
+      --color-primary-active: #ffffff;
+      --color-primary-highlight: #2b3246;
+
+      --color-gold: #e3bd52;
+      --color-gold-hover: #f0cc69;
+      --color-gold-soft: #3d3421;
+
+      --color-success: #66b98d;
+      --color-warning: #e1aa46;
+      --color-error: #ef7a7a;
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top right, rgba(199, 159, 43, 0.08), transparent 24%),
+        radial-gradient(circle at top left, rgba(32, 41, 71, 0.08), transparent 28%),
+        var(--color-bg);
+      color: var(--color-text);
+    }
+
+    img, svg { display: block; max-width: 100%; height: auto; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a, button, input, textarea, select {
+      transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--content));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 1rem;
+      top: -100%;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      z-index: 1000;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--color-bg) 84%, transparent);
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 84px;
+      padding-block: var(--space-3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(32, 41, 71, 0.18));
+      flex: 0 0 auto;
+      background: transparent;
+    }
+
+    .brand-copy { min-width: 0; }
+
+    .eyebrow {
+      color: var(--color-gold);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .project-title {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      display: inline-grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      background: var(--color-surface-2);
+    }
+
+    .hero {
+      padding-block: clamp(2.5rem, 7vw, 5rem) var(--space-8);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: var(--space-8);
+      align-items: start;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .hero-card,
+    .form-shell {
+      background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card {
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .hero-title {
+      font-size: var(--text-xl);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: var(--space-4);
+      max-width: 18ch;
+    }
+
+    .hero-text {
+      color: var(--color-text-muted);
+      max-width: 54ch;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-points {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      color: var(--color-text);
+      font-size: var(--text-sm);
+    }
+
+    .hero-point .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 18%, transparent);
+    }
+
+    .summary-card {
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-divider);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .summary-row strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    .main {
+      padding-bottom: var(--space-16);
+    }
+
+    .form-shell {
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .step {
+      padding: var(--space-3);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      font-weight: 700;
+    }
+
+    .step.active {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 220ms ease;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      margin-bottom: var(--space-2);
+    }
+
+    .panel-text {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-6);
+      max-width: 65ch;
+    }
+
+    .street-section + .street-section {
+      margin-top: var(--space-8);
+    }
+
+    .street-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      font-size: var(--text-lg);
+      font-weight: 800;
+    }
+
+    .street-title::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-gold) 18%, transparent);
+      flex: 0 0 auto;
+    }
+
+    .houses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .house-card {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      text-align: right;
+      min-height: 116px;
+      display: grid;
+      gap: var(--space-2);
+      align-content: start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .house-card:hover {
+      transform: translateY(-2px);
+      background: var(--color-surface-2);
+    }
+
+    .house-card.selected {
+      border-color: var(--color-gold);
+      background: color-mix(in srgb, var(--color-gold-soft) 45%, var(--color-surface));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 18%, transparent), var(--shadow-md);
+    }
+
+    .house-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      color: var(--color-primary);
+    }
+
+    .house-name {
+      font-weight: 800;
+      color: var(--color-text);
+    }
+
+    .house-meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .selected-note {
+      margin-top: var(--space-6);
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    .selected-note strong { color: var(--color-text); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1rem;
+      min-height: 52px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--color-text-faint);
+    }
+
+    .urgency-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .urgency-option {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+      font-weight: 700;
+      min-height: 58px;
+    }
+
+    .urgency-option.active[data-urgency="נמוכה"] {
+      background: color-mix(in srgb, var(--color-success) 16%, transparent);
+      border-color: color-mix(in srgb, var(--color-success) 50%, var(--color-border));
+      color: var(--color-success);
+    }
+
+    .urgency-option.active[data-urgency="בינונית"] {
+      background: color-mix(in srgb, var(--color-warning) 16%, transparent);
+      border-color: color-mix(in srgb, var(--color-warning) 50%, var(--color-border));
+      color: var(--color-warning);
+    }
+
+    .urgency-option.active[data-urgency="דחופה"] {
+      background: color-mix(in srgb, var(--color-error) 16%, transparent);
+      border-color: color-mix(in srgb, var(--color-error) 50%, var(--color-border));
+      color: var(--color-error);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 52px;
+      padding: 0.9rem 1.3rem;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: var(--text-sm);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-color: var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-surface-2);
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .review-box {
+      display: grid;
+      gap: var(--space-3);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-2);
+      margin-bottom: var(--space-6);
+    }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--color-divider);
+      padding-bottom: var(--space-2);
+    }
+
+    .review-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .review-label {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .review-value {
+      color: var(--color-text);
+      font-weight: 700;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    .helper {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-top: var(--space-2);
+    }
+
+    .error {
+      color: var(--color-error);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      min-height: 1.25em;
+    }
+
+    .footer {
+      padding: var(--space-8) 0 var(--space-10);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--color-divider);
+      padding-top: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .houses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        min-height: auto;
+        align-items: flex-start;
+      }
+
+      .brand {
+        gap: var(--space-3);
+      }
+
+      .brand-mark {
+        width: 56px;
+        height: 56px;
+      }
+
+      .houses-grid,
+      .urgency-row,
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .review-row,
+      .summary-row,
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">דלג לתוכן</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./bird.jpg" alt="לוגו אנפה" class="brand-mark" width="68" height="68" />
+        <div class="brand-copy">
+          <div class="eyebrow">ANAFA</div>
+          <div class="project-title">נאות הפרחים- גן יבנה</div>
+        </div>
+      </div>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="החלף מצב תצוגה">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <article class="hero-card">
+          <h1 class="hero-title">דיווח תקלות ופניות לדיירי הפרויקט</h1>
+          <p class="hero-text">
+            בחרו את הבית, מלאו את פרטי הפנייה, ושלחו דיווח מסודר עם כל המידע הרלוונטי ישירות למייל של צוות הפרויקט.
+          </p>
+
+          <div class="hero-points" role="list" aria-label="יתרונות המערכת">
+            <div class="hero-point" role="listitem"><span class="dot"></span><span>בחירה מהירה מתוך 11 בתים בשני רחובות.</span></div>
+            <div class="hero-point" role="listitem"><span class="dot"></span><span>טופס ברור עם סוג תקלה, דחיפות ותיאור מלא.</span></div>
+            <div class="hero-point" role="listitem"><span class="dot"></span><span>שליחה מוכנה למייל עם כל פרטי הדייר והבית.</span></div>
+          </div>
+        </article>
+
+        <aside class="hero-card summary-card" aria-label="מידע כללי">
+          <div class="summary-row"><span>פרויקט</span><strong>נאות הפרחים- גן יבנה</strong></div>
+          <div class="summary-row"><span>רחובות</span><strong>רחוב הסייפן, רחוב אלון</strong></div>
+          <div class="summary-row"><span>סה״כ בתים</span><strong>11</strong></div>
+          <div class="summary-row"><span>אופן שליחה</span><strong>אימייל מוכן לשליחה</strong></div>
+          <p class="helper">הפניות ייפתחו לשליחה לכתובת info@anafa-group.co.il.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="form-shell">
+        <div class="stepper" aria-label="שלבי מילוי">
+          <div class="step active" data-step-indicator="1">1. בחירת בית</div>
+          <div class="step" data-step-indicator="2">2. פרטי פנייה</div>
+          <div class="step" data-step-indicator="3">3. אישור ושליחה</div>
+        </div>
+
+        <section class="panel active" data-panel="1">
+          <h2 class="panel-title">בחרו את הבית הרלוונטי</h2>
+          <p class="panel-text">הבחירה תשויך אוטומטית לטופס ולמייל שיישלח, כך שהצוות יראה בדיוק מאיזה בית נפתחה הפנייה.</p>
+
+          <div class="street-section">
+            <h3 class="street-title">רחוב הסייפן</h3>
+            <div class="houses-grid">
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 1">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 1</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 2">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 2</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 3">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 3</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 4">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 4</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 5">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 5</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב הסייפן - בית 6">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 6</span>
+                <span class="house-meta">רחוב הסייפן</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="street-section">
+            <h3 class="street-title">רחוב אלון</h3>
+            <div class="houses-grid">
+              <button type="button" class="house-card" data-house="רחוב אלון - בית 1">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 1</span>
+                <span class="house-meta">רחוב אלון</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב אלון - בית 2">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 2</span>
+                <span class="house-meta">רחוב אלון</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב אלון - בית 3">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 3</span>
+                <span class="house-meta">רחוב אלון</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב אלון - בית 4">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 4</span>
+                <span class="house-meta">רחוב אלון</span>
+              </button>
+              <button type="button" class="house-card" data-house="רחוב אלון - בית 5">
+                <span class="house-icon" aria-hidden="true">🏠</span>
+                <span class="house-name">בית 5</span>
+                <span class="house-meta">רחוב אלון</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="selected-note" id="selected-house-note">טרם נבחר בית.</div>
+
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" id="to-step-2" disabled>המשך למילוי הפנייה</button>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="2">
+          <h2 class="panel-title">מלאו את פרטי הפנייה</h2>
+          <p class="panel-text">אנא הזינו את הפרטים כך שניתן יהיה לטפל בפנייה במהירות ובצורה מדויקת.</p>
+
+          <form id="report-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="tenantName">שם מלא</label>
+                <input id="tenantName" name="tenantName" type="text" placeholder="הזינו שם מלא" required />
+                <div class="error" data-error-for="tenantName"></div>
+              </div>
+
+              <div class="field">
+                <label for="tenantPhone">טלפון</label>
+                <input id="tenantPhone" name="tenantPhone" type="tel" placeholder="הזינו מספר טלפון" required />
+                <div class="error" data-error-for="tenantPhone"></div>
+              </div>
+
+              <div class="field">
+                <label for="tenantEmail">אימייל</label>
+                <input id="tenantEmail" name="tenantEmail" type="email" placeholder="אופציונלי" />
+                <div class="error" data-error-for="tenantEmail"></div>
+              </div>
+
+              <div class="field">
+                <label for="issueType">סוג התקלה</label>
+                <select id="issueType" name="issueType" required>
+                  <option value="">בחרו סוג תקלה</option>
+                  <option>אינסטלציה</option>
+                  <option>חשמל</option>
+                  <option>מיזוג</option>
+                  <option>גג</option>
+                  <option>ריצוף</option>
+                  <option>דלתות / חלונות</option>
+                  <option>מעלית</option>
+                  <option>שטחים משותפים</option>
+                  <option>אחר</option>
+                </select>
+                <div class="error" data-error-for="issueType"></div>
+              </div>
+
+              <div class="field full">
+                <label>דחיפות</label>
+                <div class="urgency-row" role="group" aria-label="בחירת דחיפות">
+                  <button type="button" class="urgency-option" data-urgency="נמוכה">נמוכה</button>
+                  <button type="button" class="urgency-option" data-urgency="בינונית">בינונית</button>
+                  <button type="button" class="urgency-option" data-urgency="דחופה">דחופה</button>
+                </div>
+                <div class="error" data-error-for="urgency"></div>
+              </div>
+
+              <div class="field full">
+                <label for="issueDescription">תיאור הבעיה</label>
+                <textarea id="issueDescription" name="issueDescription" placeholder="כתבו בקצרה מה הבעיה, מתי התחילה, והאם נדרש טיפול מיידי" required></textarea>
+                <div class="error" data-error-for="issueDescription"></div>
+              </div>
+            </div>
+          </form>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="back-to-1">חזרה לבחירת בית</button>
+            <button type="button" class="btn btn-primary" id="to-step-3">המשך לאישור</button>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="3">
+          <h2 class="panel-title">אישור ושליחה</h2>
+          <p class="panel-text">בדקו שהכול נכון. בלחיצה על שליחה ייפתח מייל חדש עם כל פרטי הפנייה.</p>
+
+          <div class="review-box" id="review-box"></div>
+          <p class="helper">בלחיצה על הכפתור ייפתח מייל אל info@anafa-group.co.il עם כל הפרטים שמילאתם.</p>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="back-to-2">חזרה לעריכה</button>
+            <button type="button" class="btn btn-primary" id="send-report">שלח פנייה במייל</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ANAFA — חדשנות ואיכות בנדל״ן.</span>
+      <span>מערכת פניות לדיירים עבור פרויקט נאות הפרחים- גן יבנה.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeBtn = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      html.setAttribute('data-theme', theme);
+
+      function paintThemeIcon() {
+        themeBtn.innerHTML = theme === 'dark' ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+      }
+      paintThemeIcon();
+
+      themeBtn.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', theme);
+        paintThemeIcon();
+      });
+
+      const panels = document.querySelectorAll('[data-panel]');
+      const indicators = document.querySelectorAll('[data-step-indicator]');
+      const houseCards = document.querySelectorAll('.house-card');
+      const selectedHouseNote = document.getElementById('selected-house-note');
+      const toStep2Btn = document.getElementById('to-step-2');
+      const toStep3Btn = document.getElementById('to-step-3');
+      const backTo1Btn = document.getElementById('back-to-1');
+      const backTo2Btn = document.getElementById('back-to-2');
+      const sendReportBtn = document.getElementById('send-report');
+      const reviewBox = document.getElementById('review-box');
+
+      const tenantName = document.getElementById('tenantName');
+      const tenantPhone = document.getElementById('tenantPhone');
+      const tenantEmail = document.getElementById('tenantEmail');
+      const issueType = document.getElementById('issueType');
+      const issueDescription = document.getElementById('issueDescription');
+      const urgencyButtons = document.querySelectorAll('.urgency-option');
+
+      let selectedHouse = '';
+      let selectedUrgency = '';
+
+      function goToStep(step) {
+        panels.forEach(panel => panel.classList.toggle('active', panel.dataset.panel === String(step)));
+        indicators.forEach(indicator => indicator.classList.toggle('active', indicator.dataset.stepIndicator === String(step)));
+        const activePanel = document.querySelector('[data-panel="' + step + '"]');
+        if (activePanel) activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      houseCards.forEach(card => {
+        card.addEventListener('click', function () {
+          houseCards.forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedHouse = card.dataset.house;
+          selectedHouseNote.innerHTML = 'הבית שנבחר: <strong>' + selectedHouse + '</strong>';
+          toStep2Btn.disabled = false;
+        });
+      });
+
+      urgencyButtons.forEach(button => {
+        button.addEventListener('click', function () {
+          urgencyButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          selectedUrgency = button.dataset.urgency;
+          setError('urgency', '');
+        });
+      });
+
+      function setError(field, message) {
+        const errorBox = document.querySelector('[data-error-for="' + field + '"]');
+        if (errorBox) errorBox.textContent = message;
+      }
+
+      function clearErrors() {
+        ['tenantName', 'tenantPhone', 'tenantEmail', 'issueType', 'urgency', 'issueDescription'].forEach(key => setError(key, ''));
+      }
+
+      function validateStep2() {
+        clearErrors();
+        let valid = true;
+
+        if (!tenantName.value.trim()) {
+          setError('tenantName', 'נא להזין שם מלא.');
+          valid = false;
+        }
+
+        if (!tenantPhone.value.trim()) {
+          setError('tenantPhone', 'נא להזין מספר טלפון.');
+          valid = false;
+        }
+
+        if (tenantEmail.value.trim()) {
+          const emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tenantEmail.value.trim());
+          if (!emailOk) {
+            setError('tenantEmail', 'כתובת האימייל אינה תקינה.');
+            valid = false;
+          }
+        }
+
+        if (!issueType.value) {
+          setError('issueType', 'נא לבחור סוג תקלה.');
+          valid = false;
+        }
+
+        if (!selectedUrgency) {
+          setError('urgency', 'נא לבחור רמת דחיפות.');
+          valid = false;
+        }
+
+        if (!issueDescription.value.trim()) {
+          setError('issueDescription', 'נא לתאר את הבעיה.');
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      function buildReview() {
+        reviewBox.innerHTML = [
+          ['פרויקט', 'נאות הפרחים- גן יבנה'],
+          ['בית נבחר', selectedHouse],
+          ['שם מלא', tenantName.value.trim()],
+          ['טלפון', tenantPhone.value.trim()],
+          ['אימייל', tenantEmail.value.trim() || 'לא הוזן'],
+          ['סוג תקלה', issueType.value],
+          ['דחיפות', selectedUrgency],
+          ['תיאור', issueDescription.value.trim()]
+        ].map(([label, value]) => (
+          '<div class="review-row"><div class="review-label">' + label + '</div><div class="review-value">' + value + '</div></div>'
+        )).join('');
+      }
+
+      toStep2Btn.addEventListener('click', function () {
+        if (!selectedHouse) return;
+        goToStep(2);
+      });
+
+      backTo1Btn.addEventListener('click', function () {
+        goToStep(1);
+      });
+
+      toStep3Btn.addEventListener('click', function () {
+        if (!validateStep2()) return;
+        buildReview();
+        goToStep(3);
+      });
+
+      backTo2Btn.addEventListener('click', function () {
+        goToStep(2);
+      });
+
+      sendReportBtn.addEventListener('click', function () {
+        if (!selectedHouse) {
+          goToStep(1);
+          return;
+        }
+
+        if (!validateStep2()) {
+          goToStep(2);
+          return;
+        }
+
+        const subject = encodeURIComponent('פנייה חדשה - ' + selectedHouse + ' - נאות הפרחים- גן יבנה');
+        const body = encodeURIComponent(
+          'פרויקט: נאות הפרחים- גן יבנה\\n' +
+          'בית: ' + selectedHouse + '\\n' +
+          'שם מלא: ' + tenantName.value.trim() + '\\n' +
+          'טלפון: ' + tenantPhone.value.trim() + '\\n' +
+          'אימייל: ' + (tenantEmail.value.trim() || 'לא הוזן') + '\\n' +
+          'סוג תקלה: ' + issueType.value + '\\n' +
+          'דחיפות: ' + selectedUrgency + '\\n' +
+          '------------------------------\\n' +
+          'תיאור הבעיה:\\n' + issueDescription.value.trim()
+        );
+
+        window.location.href = 'mailto:info@anafa-group.co.il?subject=' + subject + '&body=' + body;
+      });
+    })();
+  </script>
+</body>
+</html>
